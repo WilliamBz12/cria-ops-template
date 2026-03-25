@@ -70,6 +70,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   const staticNav = [
     { href: '/', label: 'Dashboard', icon: '📊' },
+    { href: '/team', label: 'Equipe', icon: '👥' },
   ];
 
   const allNav = [
