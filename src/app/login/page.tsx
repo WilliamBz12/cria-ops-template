@@ -11,10 +11,8 @@ import { Loader2 } from 'lucide-react';
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
   const supabase = createClient();
   const appName = process.env.NEXT_PUBLIC_APP_NAME || 'CrIA Ops';
 
@@ -22,21 +20,11 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError('');
-    setMessage('');
 
-    if (isSignUp) {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-      });
-      if (error) setError(error.message);
-      else setMessage('Verifique seu email para confirmar a conta');
-    } else {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) setError(error.message);
-      else window.location.href = '/';
-    }
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) setError(error.message);
+    else window.location.href = '/';
+
     setLoading(false);
   }
 
@@ -49,7 +37,7 @@ export default function LoginPage() {
           </div>
           <h1 className="text-2xl font-bold text-white">{appName}</h1>
           <p className="mt-2 text-sm text-zinc-400">
-            {isSignUp ? 'Crie sua conta' : 'Entre na sua central de operacoes'}
+            Entre na sua central de operacoes
           </p>
         </div>
 
@@ -76,18 +64,12 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   className="h-10 bg-zinc-800/50 border-zinc-700 focus:border-purple-500/50 text-white"
                   required
-                  minLength={6}
                 />
               </div>
 
               {error && (
                 <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
                   {error}
-                </p>
-              )}
-              {message && (
-                <p className="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-3 py-2">
-                  {message}
                 </p>
               )}
 
@@ -97,18 +79,9 @@ export default function LoginPage() {
                 className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500"
               >
                 {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {isSignUp ? 'Criar conta' : 'Entrar'}
+                Entrar
               </Button>
             </form>
-
-            <div className="mt-4 text-center">
-              <button
-                onClick={() => { setIsSignUp(!isSignUp); setError(''); setMessage(''); }}
-                className="text-xs text-zinc-400 hover:text-white transition-colors"
-              >
-                {isSignUp ? 'Ja tem conta? Entre' : 'Nao tem conta? Crie uma'}
-              </button>
-            </div>
           </CardContent>
         </Card>
 
